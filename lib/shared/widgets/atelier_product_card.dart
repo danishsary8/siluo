@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/atelier_controller.dart';
@@ -6,7 +7,6 @@ import '../../core/utils/haptic_service.dart';
 import '../../data/models/product_model.dart';
 import '../../modules/product_detail/atelier_pdp_view.dart';
 import 'animated_heart_button.dart';
-import 'editorial_shimmer_box.dart';
 
 class AtelierProductCard extends StatefulWidget {
   final Product product;
@@ -65,6 +65,12 @@ class _AtelierProductCardState extends State<AtelierProductCard>
 
     return LayoutBuilder(
       builder: (context, constraints) {
+        final imagePixels = constraints.maxWidth *
+            MediaQuery.devicePixelRatioOf(context);
+        final imageWidth = imagePixels <= 320
+            ? 320
+            : imagePixels <= 640 ? 640 : 960;
+        final imageUrl = _thumbnailUrl(widget.product.primaryImage, imageWidth);
         return Listener(
           onPointerDown: _onPointerDown,
           onPointerMove: (e) => _onPointerMove(e, constraints),
@@ -122,7 +128,8 @@ class _AtelierProductCardState extends State<AtelierProductCard>
                             width: double.infinity,
                             color: isDark ? const Color(0xFF241F3A) : const Color(0xFFEFECF8),
                             child: Image.network(
-                              widget.product.primaryImage,
+                              imageUrl,
+                              cacheWidth: kIsWeb ? null : imageWidth,
                               fit: BoxFit.cover,
                               errorBuilder: (context, error, stackTrace) => Center(
                                 child: Icon(
@@ -131,14 +138,7 @@ class _AtelierProductCardState extends State<AtelierProductCard>
                                   color: isDark ? Colors.white38 : Colors.black26,
                                 ),
                               ),
-                              loadingBuilder: (context, child, loadingProgress) {
-                                if (loadingProgress == null) return child;
-                                return EditorialShimmerBox(
-                                  height: imageHeight,
-                                  width: double.infinity,
-                                  borderRadius: BorderRadius.zero,
-                                );
-                              },
+
                             ),
                           ),
                         ),
@@ -395,4 +395,15 @@ class _AtelierProductCardState extends State<AtelierProductCard>
       },
     );
   }
+}
+
+String _thumbnailUrl(String url, int width) {
+  final uri = Uri.tryParse(url);
+  if (uri == null || uri.host != 'images.unsplash.com') return url;
+  final originalWidth = int.tryParse(uri.queryParameters['w'] ?? '');
+  if (originalWidth != null && originalWidth <= width) return url;
+  return uri.replace(queryParameters: {
+    ...uri.queryParameters,
+    'w': width.toString(),
+  }).toString();
 }

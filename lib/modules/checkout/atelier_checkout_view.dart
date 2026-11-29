@@ -59,7 +59,7 @@ class _AtelierCheckoutViewState extends State<AtelierCheckoutView> {
       backgroundColor: isDark ? AppColors.canvasDark : AppColors.canvasLight,
       appBar: AppBar(
         title: Text(
-          'Checkout',
+          'Demo checkout',
           style: AppTypography.productTitle(
             color: isDark ? AppColors.textPrimaryDark : AppColors.textPrimaryLight,
           ),
@@ -95,6 +95,8 @@ class _AtelierCheckoutViewState extends State<AtelierCheckoutView> {
               padding: const EdgeInsets.all(24),
               physics: const BouncingScrollPhysics(),
               children: [
+                const Text('This is a demo. You won?t be charged and no order will ship.'),
+                const SizedBox(height: 16),
                 // Delivery Address Card
                 Text(
                   'Delivery address',
@@ -421,7 +423,7 @@ class _AtelierCheckoutViewState extends State<AtelierCheckoutView> {
                   ),
                   onPressed: () => _handlePlaceOrder(controller),
                   child: Text(
-                    'COMPLETE PURCHASE',
+                    'PLACE DEMO ORDER',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,

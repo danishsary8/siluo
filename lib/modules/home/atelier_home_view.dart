@@ -34,7 +34,7 @@ class _AtelierHomeViewState extends State<AtelierHomeView> {
 
   // Flash Sale Countdown Timer (Simulated dynamic ticking clock)
   late Timer _countdownTimer;
-  Duration _flashRemaining = const Duration(hours: 4, minutes: 38, seconds: 45);
+  final ValueNotifier<Duration> _flashRemaining = ValueNotifier(const Duration(hours: 4, minutes: 38, seconds: 45));
 
   final List<String> _departments = [
     'Women',
@@ -60,15 +60,10 @@ class _AtelierHomeViewState extends State<AtelierHomeView> {
   void initState() {
     super.initState();
     _countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (mounted) {
-        setState(() {
-          if (_flashRemaining.inSeconds > 0) {
-            _flashRemaining = _flashRemaining - const Duration(seconds: 1);
-          } else {
-            _flashRemaining = const Duration(hours: 12, minutes: 0, seconds: 0);
-          }
-        });
-      }
+      final remaining = _flashRemaining.value;
+      _flashRemaining.value = remaining.inSeconds > 0
+          ? remaining - const Duration(seconds: 1)
+          : const Duration(hours: 12);
     });
   }
 
@@ -77,6 +72,7 @@ class _AtelierHomeViewState extends State<AtelierHomeView> {
     _heroPageController.dispose();
     _searchController.dispose();
     _countdownTimer.cancel();
+    _flashRemaining.dispose();
     super.dispose();
   }
 
@@ -631,13 +627,16 @@ class _AtelierHomeViewState extends State<AtelierHomeView> {
                           children: [
                             const Icon(CupertinoIcons.clock_fill, size: 12, color: Colors.white),
                             const SizedBox(width: 4),
-                            Text(
-                              _formatFlashTimer(_flashRemaining),
-                              style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 0.8,
-                                color: Colors.white,
+                            ValueListenableBuilder<Duration>(
+                              valueListenable: _flashRemaining,
+                              builder: (context, remaining, child) => Text(
+                                _formatFlashTimer(remaining),
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 0.8,
+                                  color: Colors.white,
+                                ),
                               ),
                             ),
                           ],

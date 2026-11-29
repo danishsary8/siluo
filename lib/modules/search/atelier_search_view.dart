@@ -137,9 +137,9 @@ class _AtelierSearchViewState extends State<AtelierSearchView> {
                         ),
                         RangeSlider(
                           values: controller.priceRange.value,
-                          min: 100,
+                          min: 10,
                           max: 600,
-                          divisions: 10,
+                          divisions: 59,
                           activeColor: isDark ? Colors.white : AppColors.ctaDark,
                           inactiveColor: isDark ? Colors.white24 : Colors.black12,
                           onChanged: (vals) {

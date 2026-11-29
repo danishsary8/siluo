@@ -61,7 +61,7 @@ void main() {
   for (final dark in [false, true]) {
     for (final entry in screens.entries) {
       testWidgets('${entry.key} builds without errors (${dark ? 'dark' : 'light'})', (tester) async {
-        tester.view.physicalSize = const Size(390, 844);
+        tester.view.physicalSize = const Size(375, 812);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
 

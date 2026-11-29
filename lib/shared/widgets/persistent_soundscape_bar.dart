@@ -10,31 +10,8 @@ import '../../data/models/soundscape_model.dart';
 import '../../modules/soundscape/atelier_acoustic_view.dart';
 import 'liquid_glass_container.dart';
 
-class PersistentSoundscapeBar extends StatefulWidget {
+class PersistentSoundscapeBar extends StatelessWidget {
   const PersistentSoundscapeBar({super.key});
-
-  @override
-  State<PersistentSoundscapeBar> createState() => _PersistentSoundscapeBarState();
-}
-
-class _PersistentSoundscapeBarState extends State<PersistentSoundscapeBar>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _animController;
-
-  @override
-  void initState() {
-    super.initState();
-    _animController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 900),
-    )..repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _animController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,29 +60,14 @@ class _PersistentSoundscapeBarState extends State<PersistentSoundscapeBar>
                       shape: BoxShape.circle,
                     ),
                     child: Center(
-                      child: isPlaying
-                          ? AnimatedBuilder(
-                              animation: _animController,
-                              builder: (context, _) {
-                                final v = _animController.value;
-                                return Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: [
-                                    _buildEqualizerBar(6 + 8 * v),
-                                    const SizedBox(width: 2.5),
-                                    _buildEqualizerBar(14 - 8 * v),
-                                    const SizedBox(width: 2.5),
-                                    _buildEqualizerBar(8 + 6 * ((v + 0.4) % 1.0)),
-                                  ],
-                                );
-                              },
-                            )
-                          : const Icon(
-                              CupertinoIcons.waveform,
-                              size: 16,
-                              color: AppColors.champagneGold,
-                            ),
+                      child:
+                          isPlaying && !MediaQuery.disableAnimationsOf(context)
+                              ? const _SoundscapeEqualizer()
+                              : const Icon(
+                                  CupertinoIcons.waveform,
+                                  size: 16,
+                                  color: AppColors.champagneGold,
+                                ),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -132,7 +94,9 @@ class _PersistentSoundscapeBarState extends State<PersistentSoundscapeBar>
                                 shape: BoxShape.circle,
                                 color: isPlaying
                                     ? AppColors.champagneGold
-                                    : (isDark ? Colors.white38 : Colors.black26),
+                                    : (isDark
+                                        ? Colors.white38
+                                        : Colors.black26),
                               ),
                             ),
                             const SizedBox(width: 6),
@@ -172,11 +136,15 @@ class _PersistentSoundscapeBarState extends State<PersistentSoundscapeBar>
                       width: 32,
                       height: 32,
                       decoration: BoxDecoration(
-                        color: isDark ? Colors.white12 : Colors.black.withValues(alpha: 0.05),
+                        color: isDark
+                            ? Colors.white12
+                            : Colors.black.withValues(alpha: 0.05),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
-                        isPlaying ? CupertinoIcons.pause_fill : CupertinoIcons.play_fill,
+                        isPlaying
+                            ? CupertinoIcons.pause_fill
+                            : CupertinoIcons.play_fill,
                         size: 13,
                         color: isDark ? Colors.white : Colors.black87,
                       ),
@@ -211,6 +179,52 @@ class _PersistentSoundscapeBarState extends State<PersistentSoundscapeBar>
       );
     });
   }
+}
+
+class _SoundscapeEqualizer extends StatefulWidget {
+  const _SoundscapeEqualizer();
+
+  @override
+  State<_SoundscapeEqualizer> createState() => _SoundscapeEqualizerState();
+}
+
+class _SoundscapeEqualizerState extends State<_SoundscapeEqualizer>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _animController;
+
+  @override
+  void initState() {
+    super.initState();
+    _animController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _animController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _animController,
+        builder: (context, _) {
+          final v = _animController.value;
+          return Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              _buildEqualizerBar(6 + 8 * v),
+              const SizedBox(width: 2.5),
+              _buildEqualizerBar(14 - 8 * v),
+              const SizedBox(width: 2.5),
+              _buildEqualizerBar(8 + 6 * ((v + 0.4) % 1.0)),
+            ],
+          );
+        },
+      );
 
   Widget _buildEqualizerBar(double height) {
     return Container(

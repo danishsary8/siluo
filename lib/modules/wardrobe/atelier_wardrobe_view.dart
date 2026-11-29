@@ -287,54 +287,57 @@ class _AtelierWardrobeViewState extends State<AtelierWardrobeView> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // Hanger & Thumbnail Top
-                          Stack(
-                            children: [
-                              // Hanger Graphic Top Notch
-                              Center(
-                                child: Container(
-                                  margin: const EdgeInsets.only(top: 8),
-                                  width: 44,
-                                  height: 8,
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFC5A880),
-                                    borderRadius: BorderRadius.circular(4),
+                          Expanded(
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                // Hanger Graphic Top Notch
+                                Align(
+                                  alignment: Alignment.topCenter,
+                                  child: Container(
+                                    margin: const EdgeInsets.only(top: 8),
+                                    width: 44,
+                                    height: 8,
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFC5A880),
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
                                   ),
                                 ),
-                              ),
-                              Container(
-                                margin: const EdgeInsets.fromLTRB(10, 20, 10, 8),
-                                height: 180,
-                                width: double.infinity,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                clipBehavior: Clip.antiAlias,
-                                child: Image.network(
-                                  item.product.primaryImage,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: ImageFallback.builder,
-                                ),
-                              ),
-                              // Selection Checkmark
-                              Positioned(
-                                top: 26,
-                                right: 16,
-                                child: Container(
-                                  width: 24,
-                                  height: 24,
+                                Container(
+                                  margin: const EdgeInsets.fromLTRB(10, 20, 10, 8),
+                                  width: double.infinity,
                                   decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: isStylingSelected
-                                        ? AppColors.champagneGold
-                                        : Colors.black.withValues(alpha: 0.5),
-                                    border: Border.all(color: Colors.white, width: 1.5),
+                                    borderRadius: BorderRadius.circular(16),
                                   ),
-                                  child: isStylingSelected
-                                      ? const Icon(CupertinoIcons.checkmark, size: 14, color: Colors.black)
-                                      : null,
+                                  clipBehavior: Clip.antiAlias,
+                                  child: Image.network(
+                                    item.product.primaryImage,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: ImageFallback.builder,
+                                  ),
                                 ),
-                              ),
-                            ],
+                                // Selection Checkmark
+                                Positioned(
+                                  top: 26,
+                                  right: 16,
+                                  child: Container(
+                                    width: 24,
+                                    height: 24,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: isStylingSelected
+                                          ? AppColors.champagneGold
+                                          : Colors.black.withValues(alpha: 0.5),
+                                      border: Border.all(color: Colors.white, width: 1.5),
+                                    ),
+                                    child: isStylingSelected
+                                        ? const Icon(CupertinoIcons.checkmark, size: 14, color: Colors.black)
+                                        : null,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
 
                           // Metadata

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -17,6 +17,22 @@
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F172A">
+  <style>
+    body { margin: 0; background: #0F172A; }
+    #startup-retry { min-height: 44px; padding: 0 16px; font: inherit; }
+    #startup {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 12px;
+      color: white;
+      font: 16px system-ui, sans-serif;
+    }
+  </style>
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="SILOU — Online Fashion Shopping, Streetwear, Shoes & Trending Styles">
 
@@ -33,6 +49,37 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
-  <script src="flutter_bootstrap.js" async></script>
+  <div id="startup">
+    <img src="favicon.png" width="32" height="32" alt="">
+    <span id="startup-message" role="status">Loading SILOU&hellip;</span>
+    <button id="startup-retry" type="button" hidden>Reload SILOU</button>
+  </div>
+  <noscript><style>#startup { display: none; } body { color: white; }</style>SILOU requires JavaScript. Enable it and reload this page.</noscript>
+  <script>
+    const startup = document.getElementById('startup');
+    const message = document.getElementById('startup-message');
+    const retry = document.getElementById('startup-retry');
+    retry.addEventListener('click', () => window.location.reload());
+
+    const slowStart = window.setTimeout(() => {
+      message.textContent = 'SILOU is taking longer than expected.';
+      retry.hidden = false;
+    }, 15000);
+
+    window.addEventListener('flutter-first-frame', () => {
+      window.clearTimeout(slowStart);
+      startup.remove();
+    }, { once: true });
+
+    const bootstrap = document.createElement('script');
+    bootstrap.src = 'flutter_bootstrap.js';
+    bootstrap.async = true;
+    bootstrap.addEventListener('error', () => {
+      window.clearTimeout(slowStart);
+      message.textContent = 'SILOU could not load. Check your connection and reload.';
+      retry.hidden = false;
+    });
+    document.body.append(bootstrap);
+  </script>
 </body>
 </html>

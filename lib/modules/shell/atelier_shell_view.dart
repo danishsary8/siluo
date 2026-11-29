@@ -25,6 +25,7 @@ class _AtelierShellViewState extends State<AtelierShellView>
   late AnimationController _bagBounceController;
   late Animation<double> _bagScaleAnimation;
   Worker? _bounceWorker;
+  final Set<int> _visitedTabs = {};
 
   @override
   void initState() {
@@ -71,10 +72,23 @@ class _AtelierShellViewState extends State<AtelierShellView>
     return Scaffold(
       extendBody: true,
       backgroundColor: isDark ? AppColors.canvasDark : AppColors.canvasLight,
-      body: Obx(() => IndexedStack(
-            index: controller.currentTabIndex.value,
-            children: pages,
-          )),
+      body: Obx(() {
+        final active = controller.currentTabIndex.value;
+        _visitedTabs.add(active);
+        return IndexedStack(
+          index: active,
+          children: [
+            for (var i = 0; i < pages.length; i++)
+              TickerMode(
+                enabled: i == active,
+                child: HeroMode(
+                  enabled: i == active,
+                  child: _visitedTabs.contains(i) ? pages[i] : const SizedBox(),
+                ),
+              ),
+          ],
+        );
+      }),
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

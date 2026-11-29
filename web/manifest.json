@@ -1,12 +1,13 @@
 {
-    "name": "clothing_app",
-    "short_name": "clothing_app",
-    "start_url": ".",
+    "name": "SILOU",
+    "short_name": "SILOU",
+    "id": "./",
+    "start_url": "./",
+    "scope": "./",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#0F172A",
+    "theme_color": "#0F172A",
+    "description": "SILOU fashion and lifestyle shopping.",
     "prefer_related_applications": false,
     "icons": [
         {
